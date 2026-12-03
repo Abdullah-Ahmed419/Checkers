@@ -1,6 +1,6 @@
-#include "Move.h"
+#include "../include/Move.h"
 
-move::move(position f, position t, bool iscap, position capPos)
+Move::Move(Position f, Position t, bool iscap, Position capPos)
 {
     from  = f;
     to =t;

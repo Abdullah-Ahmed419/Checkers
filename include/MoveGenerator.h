@@ -2,6 +2,7 @@
 #include "Position.h"
 #include "LinkedList.h"
 #include "Move.h"
+#include "Board.h"
 
 class MoveGenerator
 {

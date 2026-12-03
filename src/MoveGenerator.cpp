@@ -1,11 +1,2 @@
-#include "MoveGenerator.h"
+#include "../include/MoveGenerator.h"
 
-MoveGenerator::MoveGenerator()
-{
-
-}
-
-MoveGenerator::~MoveGenerator()
-{
-
-}
