@@ -1,10 +1,10 @@
-#include <position.h>
-class move{
-    position from;
-    position to ;
+#include <Position.h>
+class Move{
+    Position from;
+    Position to ;
     bool isCapture;
-    position capturePostion ;
+    Position capturePostion ;
 
     public:
-        move(position f , position t , bool iscap , position capPos);
+        Move(Position f , Position t , bool iscap , Position capPos);
 };
