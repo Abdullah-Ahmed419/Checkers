@@ -1,11 +1,26 @@
 #pragma once
 
+using namespace std;
+
 class Board
 {
+Piece board[8][8];
 public:
     Board();
-    ~Board();
+    
+    Piece& getpiece(Position p);
+    
+    bool isEmpty(Position p);
+    
+    bool isInside(Position p);
+    
+    void reset();
 
-private:
+    bool movepiece(Position p1, Position p2);
 
+    bool removePiece(Position p);
+    
+    bool setPiece(Position p, string color, string type = "normal");
 };
+
+
