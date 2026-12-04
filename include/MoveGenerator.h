@@ -13,6 +13,8 @@ class MoveGenerator
 
         LinkedList<Move> getNormalMoves(const Board board, Position p );
 
+        LinkedList<Move> getCaptures( Board& board, Position p);
+
         ~MoveGenerator();
 
 };
