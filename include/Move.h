@@ -6,5 +6,10 @@ class Move{
     Position capturePostion ;
 
     public:
+        Move();
         Move(Position f , Position t , bool iscap , Position capPos);
+        Position getFrom();
+        Position getTo();
+        bool isCaptureMove() const;
+        Position getCapturedPosition();
 };
