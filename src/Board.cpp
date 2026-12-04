@@ -9,7 +9,9 @@ using namespace std;
 
 Board::Board()
 {
-       for(int i = 0; i < 8;i++)
+    for (int i = 0; i < 8; i++)
+    {
+        for (int j = 0; j < 8; j++)
         {
             for(int j = 0; j < 8; j++)
             {
@@ -24,18 +26,21 @@ Board::Board()
                 else board[i][j].setColor("Empty");
             }
         }
+    }
 }
 
 Piece& Board::getPiece(Position p)
 {
-        int row = p.row;
-        int col = p.col;
-        // let rows and columns start from 1
-        if (!isInside(p))exit(1);
-        row--;col--;
-        return board[row][col];
-    }
-    
+    int row = p.row;
+    int col = p.col;
+    // let rows and columns start from 1
+    if (!isInside(p))
+        exit(1);
+    row--;
+    col--;
+    return board[row][col];
+}
+
 bool Board::isEmpty(Position p)
 {
         int row = p.row;
@@ -48,15 +53,18 @@ bool Board::isEmpty(Position p)
     
 bool Board::isInside(Position p)
 {
-        int row = p.row;
-        int col = p.col;
-        if (row >= 1 && row <= 8 && col >= 1 && col <= 8)return true;
-        return false;
-    }
-    
+    int row = p.row;
+    int col = p.col;
+    if (row >= 1 && row <= 8 && col >= 1 && col <= 8)
+        return true;
+    return false;
+}
+
 void Board::reset()
 {
-        for(int i = 0; i < 8;i++)
+    for (int i = 0; i < 8; i++)
+    {
+        for (int j = 0; j < 8; j++)
         {
             for(int j = 0; j < 8; j++)
             {
