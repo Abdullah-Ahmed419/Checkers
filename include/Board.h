@@ -8,9 +8,9 @@ class Board
 
 public:
     Board();
-    
-    Piece& getPiece(Position p);
-    
+
+    Piece &getPiece(Position p);
+
     bool isEmpty(Position p);
 
     bool isInside(Position p);
@@ -20,6 +20,6 @@ public:
     bool movePiece(Position p1, Position p2);
 
     bool removePiece(Position p);
-    
+
     bool setPiece(Position p, string color, bool isKing = 0);
 };

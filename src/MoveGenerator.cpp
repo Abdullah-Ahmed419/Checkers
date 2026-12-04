@@ -2,10 +2,72 @@
 #include <string>
 using namespace std;
 
-LinkedList<Move> MoveGenerator::getNormalMoves(const Board board, Position p)
+LinkedList<Move> MoveGenerator::generateLegalMoves(Board &board, string playerColor)
 {
-
     return LinkedList<Move>();
+}
+
+LinkedList<Move> MoveGenerator::getNormalMoves(Board &board, Position p)
+{
+    LinkedList<Move> moves;
+
+    Piece piece = board.getPiece(p);
+
+    if (piece.getColor() == "Empty")
+    {
+        return moves;
+    }
+
+    string playerColor = piece.getColor();
+    bool isKing = piece.isKingPiece();
+
+    // Move upper left or upper right (Normal Red piece or King Black piece)
+
+    if (playerColor == "Red" || (playerColor == "Black" && isKing))
+    {
+        // Upper left position
+        Position upperL{p.row - 1, p.col - 1};
+
+        if (board.isInside(upperL) && board.isEmpty(upperL))
+        {
+            Move m(p, upperL, false);
+            moves.addToTail(m);
+        }
+
+        // Upper right position
+        Position upperR{p.row - 1, p.col + 1};
+
+        if (board.isInside(upperR) && board.isEmpty(upperR))
+        {
+            Move m(p, upperR, false);
+            moves.addToTail(m);
+        }
+    }
+
+    // Move lower left or lower right (Normal Black or King Red)
+
+    if (playerColor == "Black" || (playerColor == "Red" && isKing))
+    {
+        // Lower left position
+        Position lowerL{p.row + 1, p.col - 1};
+
+        if (board.isInside(lowerL) && board.isEmpty(lowerL))
+        {
+            Move m(p, lowerL, false);
+            moves.addToTail(m);
+        }
+
+        // Lower right position
+        Position lowerR{p.row + 1, p.col + 1};
+
+        if (board.isInside(lowerR) && board.isEmpty(lowerR))
+        {
+            Move m(p, lowerR, false);
+            moves.addToTail(m);
+        }
+    }
+
+    return moves;
 }
 
 LinkedList<Move> MoveGenerator::getCaptures(Board &board, Position p)

@@ -8,6 +8,7 @@ class Move{
     public:
         Move();
         Move(Position f , Position t , bool iscap , Position capPos);
+        Move(Position f , Position t , bool iscap);
         Position getFrom();
         Position getTo();
         bool isCaptureMove() const;

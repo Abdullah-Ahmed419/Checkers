@@ -1,15 +1,24 @@
 
 #include "../include/Move.h"
 
-Move::Move(){
+Move::Move()
+{
     isCapture = false;
 }
+
 Move::Move(Position f, Position t, bool iscap, Position capPos)
 {
     from = f;
     to = t;
     isCapture = iscap;
     capturePostion = capPos;
+}
+
+Move::Move(Position f, Position t, bool iscap)
+{
+    from = f;
+    to = t;
+    isCapture = iscap;
 }
 
 Position Move::getFrom()
