@@ -24,7 +24,7 @@ public:
     T getAt(int index);
 
     void clear();
-    void mergeAndClear(LinkedList<T>& other)
+    void mergeAndClear(LinkedList<T>& other);
     ~LinkedList();
 };
 
