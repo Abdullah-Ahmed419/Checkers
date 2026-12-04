@@ -8,7 +8,7 @@ Piece board[8][8];
 public:
     Board();
     
-    Piece& getpiece(Position p);
+    Piece& getPiece(Position p);
     
     bool isEmpty(Position p);
     
@@ -16,11 +16,11 @@ public:
     
     void reset();
 
-    bool movepiece(Position p1, Position p2);
+    bool movePiece(Position p1, Position p2);
 
     bool removePiece(Position p);
     
-    bool setPiece(Position p, string color, string type = "normal");
+    bool setPiece(Position p, string color, bool isKing = 0);
 };
 
 

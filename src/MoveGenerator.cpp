@@ -13,32 +13,32 @@ LinkedList<Move> MoveGenerator::getCaptures( Board& board, Position p)
     LinkedList<Move> moves;
 
 
-                Piece piece = board.getpiece(p);
-                if(piece.getcolor() == "empty") return moves; 
+                Piece piece = board.getPiece(p);
+                if(piece.getColor() == "Empty") return moves; 
                 
                 // assuming piece is red
-                string me = "red", enemy = "black";
+                string me = "Red", enemy = "Black";
                 // if piece is black
-                if (piece.getcolor() == "black")
+                if (piece.getColor() == "Black")
                 {
-                me = "black", enemy = "red";
+                me = "Black", enemy = "Red";
                 }
                 
                 // checking top left
-        if (me == "red" || (me == "black" && piece.gettype() == "king"))
+        if (me == "Red" || (me == "Black" && piece.isKingPiece()))
             {
 
                 {
                 int x = p.row -1, y = p.col -1;
                 Position p2{x,y}; // position where there's supposed to be an enemy piece
                 if(board.isInside(p2)){ 
-                piece = board.getpiece(p2);
-                if(piece.getcolor() == enemy){
+                piece = board.getPiece(p2);
+                if(piece.getColor() == enemy){
                 int k = p.row -2, h = p.col -2;
                 Position p3{k,h}; // position where it's supposed to be empty so we can jump there
                 if(board.isInside(p3)){
-                piece = board.getpiece(p3);
-                if(piece.getcolor() == "empty"){ 
+                piece = board.getPiece(p3);
+                if(piece.getColor() == "Empty"){ 
                 Move m(p,p3,1,p2);
                 moves.addToTail(m);
                 }
@@ -56,13 +56,13 @@ LinkedList<Move> MoveGenerator::getCaptures( Board& board, Position p)
                 int x = p.row -1, y = p.col +1;
                 Position p2{x,y}; // position where there's supposed to be an enemy piece
                 if(board.isInside(p2)){ 
-                piece = board.getpiece(p2);
-                if(piece.getcolor() == enemy){
+                piece = board.getPiece(p2);
+                if(piece.getColor() == enemy){
                 int k = p.row -2, h = p.col +2;
                 Position p3{k,h}; // position where it's supposed to be empty so we can jump there
                 if(board.isInside(p3)){
-                piece = board.getpiece(p3);
-                if(piece.getcolor() == "empty"){ 
+                piece = board.getPiece(p3);
+                if(piece.getColor() == "Empty"){ 
                 Move m(p,p3,1,p2);
                 moves.addToTail(m);
                 }
@@ -75,8 +75,8 @@ LinkedList<Move> MoveGenerator::getCaptures( Board& board, Position p)
 
             }
 
-        piece = board.getpiece(p);
-        if (me == "black" || (me == "red" && piece.gettype() == "king"))
+        piece = board.getPiece(p);
+        if (me == "Black" || (me == "Red" && piece.isKingPiece()))
             {
 
                     // checking bottom left 
@@ -86,13 +86,13 @@ LinkedList<Move> MoveGenerator::getCaptures( Board& board, Position p)
                 int x = p.row +1, y = p.col -1;
                 Position p2{x,y}; // position where there's supposed to be an enemy piece
                 if(board.isInside(p2)){ 
-                piece = board.getpiece(p2);
-                if(piece.getcolor() == enemy){
+                piece = board.getPiece(p2);
+                if(piece.getColor() == enemy){
                 int k = p.row +2, h = p.col -2;
                 Position p3{k,h}; // position where it's supposed to be empty so we can jump there
                 if(board.isInside(p3)){
-                piece = board.getpiece(p3);
-                if(piece.getcolor() == "empty"){ 
+                piece = board.getPiece(p3);
+                if(piece.getColor() == "Empty"){ 
                 Move m(p,p3,1,p2);
                 moves.addToTail(m);
                 }
@@ -110,13 +110,13 @@ LinkedList<Move> MoveGenerator::getCaptures( Board& board, Position p)
                 int x = p.row +1, y = p.col +1;
                 Position p2{x,y}; // position where there's supposed to be an enemy piece
                 if(board.isInside(p2)){ 
-                piece = board.getpiece(p2);
-                if(piece.getcolor() == enemy){
+                piece = board.getPiece(p2);
+                if(piece.getColor() == enemy){
                 int k = p.row +2, h = p.col +2;
                 Position p3{k,h}; // position where it's supposed to be empty so we can jump there
                 if(board.isInside(p3)){
-                piece = board.getpiece(p3);
-                if(piece.getcolor() == "empty"){ 
+                piece = board.getPiece(p3);
+                if(piece.getColor() == "Empty"){ 
                 Move m(p,p3,1,p2);
                 moves.addToTail(m);
                 }

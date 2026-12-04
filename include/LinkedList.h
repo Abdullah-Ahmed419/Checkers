@@ -24,6 +24,7 @@ public:
     T getAt(int index);
 
     void clear();
+    void mergeAndClear(LinkedList<T>& other)
     ~LinkedList();
 };
 
@@ -170,4 +171,17 @@ template <class T>
 LinkedList<T>::~LinkedList()
 {
     clear();
+}
+
+template <class T>
+void LinkedList<T>::mergeAndClear(LinkedList<T>& other)
+{
+    if (this == &other)return; // incase someone accidentally does list.merge(list) 
+    Node<T>* temp = other.head;
+    while(temp!= NULL)
+    {
+        addToTail(temp->data);
+        temp=temp->next;
+    }
+    other.clear();
 }
