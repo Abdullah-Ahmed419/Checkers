@@ -1,2 +1,12 @@
 #pragma once
-#include "Node.h"
+
+template<class T>
+class Stack
+{
+public:
+    Stack();
+    ~Stack();
+
+private:
+
+};
