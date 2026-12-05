@@ -1,36 +1,23 @@
 #pragma once
+#include "Node.h"
 
 template <class T>
 class Stack
 {
 private:
-
-    struct Node
-    {
-        T data;
-        Node* next;
-
-        Node(T value)
-        {
-            data = value;
-            next = NULL;
-        }
-    };
-
-    Node* topNode;
+    Node<T> *topNode;
     int size;
 
 public:
-
     Stack()
     {
-        topNode = NULL;
+        topNode = nullptr;
         size = 0;
     }
 
     void push(T value)
     {
-        Node* newNode = new Node(value);
+        Node<T> *newNode = new Node<T>(value);
 
         newNode->next = topNode;
         topNode = newNode;
@@ -43,7 +30,7 @@ public:
         if (isEmpty())
             return T();
 
-        Node* temp = topNode;
+        Node<T> *temp = topNode;
         T value = temp->data;
 
         topNode = topNode->next;
@@ -64,14 +51,19 @@ public:
 
     bool isEmpty()
     {
-        return topNode == NULL;
+        return topNode == nullptr;
+    }
+
+    int getSize()
+    {
+        return size;
     }
 
     void clear()
     {
-        while (topNode != NULL)
+        while (topNode != nullptr)
         {
-            Node* temp = topNode;
+            Node<T> *temp = topNode;
             topNode = topNode->next;
 
             delete temp;
@@ -84,9 +76,4 @@ public:
     {
         clear();
     }
-   
-private:
-
-    Stack(const Stack& other);
-    Stack& operator=(const Stack& other);
 };
