@@ -2,7 +2,6 @@
 
 Game::Game()
 {
-
 }
 
 Board &Game::getBoard()
@@ -32,5 +31,4 @@ bool Game::isGameOver()
 
 Game::~Game()
 {
-
 }

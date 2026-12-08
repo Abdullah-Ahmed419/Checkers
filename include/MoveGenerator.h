@@ -6,8 +6,8 @@
 
 class MoveGenerator
 {
-    public:
-        LinkedList<Move> generateLegalMoves(Board &board , string playerColor );
-        LinkedList<Move> getNormalMoves(Board &board, Position p);
-        LinkedList<Move> getCaptures(Board &board, Position p);
+public:
+    LinkedList<Move> generateLegalMoves(Board &board, string playerColor);
+    LinkedList<Move> getNormalMoves(Board &board, Position p);
+    LinkedList<Move> getCaptures(Board &board, Position p);
 };

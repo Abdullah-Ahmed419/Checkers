@@ -7,26 +7,32 @@ Piece::Piece()
     isKing = false;
 }
 
-Piece::Piece(string thecolor) {
+Piece::Piece(string thecolor)
+{
     color = thecolor;
     isKing = false;
 }
 
-string Piece::getColor() const{
+string Piece::getColor() const
+{
     return color;
 }
-void Piece::setColor(string col){
-    color = col ;
+void Piece::setColor(string col)
+{
+    color = col;
 }
 
-bool Piece::isKingPiece() const{
+bool Piece::isKingPiece() const
+{
     return isKing;
 }
 
-void Piece::promote() {
+void Piece::promote()
+{
     isKing = true;
 }
 
-void Piece::setKing(bool value) {
+void Piece::setKing(bool value)
+{
     isKing = value;
 }

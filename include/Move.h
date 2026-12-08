@@ -1,16 +1,17 @@
 #include <Position.h>
-class Move{
+class Move
+{
     Position from;
-    Position to ;
+    Position to;
     bool isCapture;
-    Position capturePostion ;
+    Position capturePostion;
 
-    public:
-        Move();
-        Move(Position f , Position t , bool iscap , Position capPos);
-        Move(Position f , Position t , bool iscap);
-        Position getFrom();
-        Position getTo();
-        bool isCaptureMove() const;
-        Position getCapturedPosition();
+public:
+    Move();
+    Move(Position f, Position t, bool iscap, Position capPos);
+    Move(Position f, Position t, bool iscap);
+    Position getFrom();
+    Position getTo();
+    bool isCaptureMove() const;
+    Position getCapturedPosition();
 };

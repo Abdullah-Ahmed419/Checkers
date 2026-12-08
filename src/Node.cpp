@@ -13,4 +13,3 @@ Node<T>::Node(T v)
     val = v;
     next = NULL;
 }
-

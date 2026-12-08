@@ -6,24 +6,24 @@ template <class T>
 class LinkedList
 {
 private:
-    Node<T>* head;
+    Node<T> *head;
     int size;
 
 public:
     LinkedList();
-    LinkedList(LinkedList<T>& other);
-    LinkedList<T>& operator=(LinkedList<T>& other);
+    LinkedList(const LinkedList<T> &other);
+    LinkedList<T> &operator=(const LinkedList<T> &other);
 
     void addToHead(T value);
     void addToTail(T value);
     void deleteAt(int index);
-    Node<T>* getHead();
+    Node<T> *getHead();
     bool isEmpty();
     int getSize();
     T getAt(int index);
 
     void clear();
-    void mergeAndClear(LinkedList<T>& other);
+    void mergeAndClear(LinkedList<T> &other);
     ~LinkedList();
 };
 
@@ -34,19 +34,18 @@ LinkedList<T>::LinkedList()
     size = 0;
 }
 template <class T>
- Node <T>* LinkedList<T>::getHead()
+Node<T> *LinkedList<T>::getHead()
 {
-  return head ;
+    return head;
 }
 
-
 template <class T>
-LinkedList<T>::LinkedList(LinkedList<T>& other)
+LinkedList<T>::LinkedList(const LinkedList<T> &other)
 {
     head = nullptr;
     size = 0;
 
-    Node<T>* temp = other.head;
+    Node<T> *temp = other.head;
 
     while (temp != nullptr)
     {
@@ -56,14 +55,14 @@ LinkedList<T>::LinkedList(LinkedList<T>& other)
 }
 
 template <class T>
-LinkedList<T>& LinkedList<T>::operator=(LinkedList<T>& other)
+LinkedList<T> &LinkedList<T>::operator=(const LinkedList<T> &other)
 {
     if (this == &other)
         return *this;
 
     clear();
 
-    Node<T>* temp = other.head;
+    Node<T> *temp = other.head;
 
     while (temp != nullptr)
     {
@@ -77,7 +76,7 @@ LinkedList<T>& LinkedList<T>::operator=(LinkedList<T>& other)
 template <class T>
 void LinkedList<T>::addToHead(T value)
 {
-    Node<T>* newNode = new Node<T>(value);
+    Node<T> *newNode = new Node<T>(value);
 
     newNode->next = head;
     head = newNode;
@@ -87,7 +86,7 @@ void LinkedList<T>::addToHead(T value)
 template <class T>
 void LinkedList<T>::addToTail(T value)
 {
-    Node<T>* newNode = new Node<T>(value);
+    Node<T> *newNode = new Node<T>(value);
     newNode->next = nullptr;
 
     if (head == nullptr)
@@ -96,7 +95,7 @@ void LinkedList<T>::addToTail(T value)
     }
     else
     {
-        Node<T>* temp = head;
+        Node<T> *temp = head;
 
         while (temp->next != nullptr)
             temp = temp->next;
@@ -115,18 +114,18 @@ void LinkedList<T>::deleteAt(int index)
 
     if (index == 0)
     {
-        Node<T>* temp = head;
+        Node<T> *temp = head;
         head = head->next;
         delete temp;
     }
     else
     {
-        Node<T>* temp = head;
+        Node<T> *temp = head;
 
         for (int i = 0; i < index - 1; i++)
             temp = temp->next;
 
-        Node<T>* nodeToDel = temp->next;
+        Node<T> *nodeToDel = temp->next;
         temp->next = nodeToDel->next;
         delete nodeToDel;
     }
@@ -151,7 +150,7 @@ T LinkedList<T>::getAt(int index)
 {
     assert(index >= 0 && index < size);
 
-    Node<T>* temp = head;
+    Node<T> *temp = head;
 
     for (int i = 0; i < index; i++)
         temp = temp->next;
@@ -164,7 +163,7 @@ void LinkedList<T>::clear()
 {
     while (head != nullptr)
     {
-        Node<T>* temp = head;
+        Node<T> *temp = head;
         head = head->next;
         delete temp;
     }
@@ -179,14 +178,15 @@ LinkedList<T>::~LinkedList()
 }
 
 template <class T>
-void LinkedList<T>::mergeAndClear(LinkedList<T>& other)
+void LinkedList<T>::mergeAndClear(LinkedList<T> &other)
 {
-    if (this == &other)return; // incase someone accidentally does list.merge(list) 
-    Node<T>* temp = other.head;
-    while(temp!= NULL)
+    if (this == &other)
+        return; // incase someone accidentally does list.merge(list)
+    Node<T> *temp = other.head;
+    while (temp != NULL)
     {
         addToTail(temp->data);
-        temp=temp->next;
+        temp = temp->next;
     }
     other.clear();
 }
