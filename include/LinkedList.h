@@ -17,7 +17,7 @@ public:
     void addToHead(T value);
     void addToTail(T value);
     void deleteAt(int index);
-
+    Node<T>* getHead();
     bool isEmpty();
     int getSize();
     T getAt(int index);
@@ -33,6 +33,12 @@ LinkedList<T>::LinkedList()
     head = nullptr;
     size = 0;
 }
+template <class T>
+ Node <T>* LinkedList<T>::getHead()
+{
+  return head ;
+}
+
 
 template <class T>
 LinkedList<T>::LinkedList(LinkedList<T>& other)

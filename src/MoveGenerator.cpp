@@ -2,9 +2,28 @@
 #include <string>
 using namespace std;
 
-LinkedList<Move> MoveGenerator::generateLegalMoves(Board &board, string playerColor)
+LinkedList<Move> MoveGenerator::generateLegalMoves(Board &board, string playerColor )
 {
-    return LinkedList<Move>();
+    LinkedList <Move> Captured ;
+    LinkedList <Move> Normal ;
+    for(int i = 1; i<9 ;i++){
+        for(int j= 1 ;j<9 ;j++){
+            Position p {i , j};
+            Piece piece = board.getPiece(p);
+            if(piece.getColor() == playerColor){
+                LinkedList <Move> tempCaptured = getCaptures(board , p);
+                LinkedList <Move> tempNormal = getNormalMoves(board , p);
+
+                Captured.mergeAndClear(tempCaptured);
+                Normal.mergeAndClear(tempNormal);
+            }
+        }
+        
+    }
+    if(!Captured.isEmpty())
+        return Captured;
+    
+    return Normal;
 }
 
 LinkedList<Move> MoveGenerator::getNormalMoves(Board &board, Position p)

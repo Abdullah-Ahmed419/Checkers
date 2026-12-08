@@ -15,6 +15,9 @@ Piece::Piece(string thecolor) {
 string Piece::getColor() const{
     return color;
 }
+void Piece::setColor(string col){
+    color = col ;
+}
 
 bool Piece::isKingPiece() const{
     return isKing;
