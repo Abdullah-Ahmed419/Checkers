@@ -13,7 +13,13 @@ void Game::newGame()
     winner = "None";
     multiJumpInProgress = false;
     undoStack.clear();
+    redoStack.clear();
     legalMoves = moveGenerator.generateLegalMoves(board, currentPlayer);
+}
+
+bool Game::checkGameOver()
+{
+    return false;
 }
 
 Board &Game::getBoard()

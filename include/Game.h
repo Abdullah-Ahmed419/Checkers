@@ -5,28 +5,31 @@
 #include "GameSnapshot.h"
 class Game
 {
-    private:
-        Board board;
-        string winner;
-        string currentPlayer;
-        Position forcedPiece;
-        GameSnapshot pendingSnap;
-        MoveGenerator moveGenerator;
-        LinkedList<Move> legalMoves;
-        Stack<GameSnapshot> undoStack;
-        bool multiJumpInProgress;
-        bool gameOver;
+private:
+    Board board;
+    string winner;
+    string currentPlayer;
+    Position forcedPiece;
+    GameSnapshot pendingSnap;
+    MoveGenerator moveGenerator;
+    LinkedList<Move> legalMoves;
+    Stack<GameSnapshot> undoStack;
+    Stack<GameSnapshot> redoStack;
 
-    public:
-        Game();
-        void newGame();
-        Board& getBoard();
-        string getWinner();
-        string getCurrentPlayer();
-        LinkedList<Move>& getLegalMoves();
-        bool isGameOver();
+    bool multiJumpInProgress;
+    bool gameOver;
 
-        ~Game();
+public:
+    Game();
+    void newGame();
 
+    bool checkGameOver();
+    
+    Board &getBoard();
+    string getWinner();
+    string getCurrentPlayer();
+    LinkedList<Move> &getLegalMoves();
+    bool isGameOver();
 
+    ~Game();
 };
