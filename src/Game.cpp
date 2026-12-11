@@ -109,6 +109,35 @@ bool Game::loadGame()
     return true;
 }
 
+bool Game::saveGame()
+{
+    ofstream outFile("../Files/game.txt");
+        if(!outFile)
+        {
+            return false;
+        }
+
+outFile<< currentPlayer << endl << gameOver <<  ' ' << winner << endl;
+
+for(int i = 1; i <= 8; i++)
+{
+    for(int j = 1; j <= 8; j++)
+    {
+        Position p{i,j};
+       Piece piece = board.getPiece(p);
+       
+       if(piece.getColor() == "Empty") outFile<<"E ";
+       else if(piece.getColor() == "Red" && piece.isKingPiece() == false) outFile<<"R ";
+       else if(piece.getColor() == "Black" && piece.isKingPiece() == false) outFile<<"B ";
+       else if(piece.getColor() == "Red" && piece.isKingPiece() == true) outFile<<"RK ";
+       else if(piece.getColor() == "Black" && piece.isKingPiece() == true) outFile<<"BK ";
+    }
+    outFile<< endl;
+}
+        
+return true;
+}
+
 Board &Game::getBoard()
 {
     return board;

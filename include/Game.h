@@ -25,6 +25,7 @@ public:
 
     bool checkGameOver();
     bool loadGame();
+    bool saveGame();
 
     Board &getBoard();
     string getWinner();
