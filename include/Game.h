@@ -32,6 +32,8 @@ public:
     string getCurrentPlayer();
     LinkedList<Move> &getLegalMoves();
     bool isGameOver();
+     void finishTurn();
+    void saveSnapShot();
 
     ~Game();
 };
