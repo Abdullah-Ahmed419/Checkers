@@ -12,14 +12,14 @@ class Game
         Position forcedPiece;
         GameSnapshot pendingSnap;
         MoveGenerator moveGenerator;
-        LinkedList<Move> legalMOves;
+        LinkedList<Move> legalMoves;
         Stack<GameSnapshot> undoStack;
         bool multiJumpInProgress;
         bool gameOver;
 
     public:
         Game();
-
+        void newGame();
         Board& getBoard();
         string getWinner();
         string getCurrentPlayer();

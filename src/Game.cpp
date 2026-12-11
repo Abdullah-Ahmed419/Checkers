@@ -2,6 +2,18 @@
 
 Game::Game()
 {
+    newGame();
+}
+
+void Game::newGame()
+{
+    board.reset();
+    currentPlayer = "Red";
+    gameOver = false;
+    winner = "None";
+    multiJumpInProgress = false;
+    undoStack.clear();
+    legalMoves = moveGenerator.generateLegalMoves(board, currentPlayer);
 }
 
 Board &Game::getBoard()
@@ -21,7 +33,7 @@ string Game::getWinner()
 
 LinkedList<Move> &Game::getLegalMoves()
 {
-    return legalMOves;
+    return legalMoves;
 }
 
 bool Game::isGameOver()
