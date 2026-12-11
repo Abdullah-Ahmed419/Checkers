@@ -44,7 +44,69 @@ bool Game::loadGame()
     {
         return false;
     }
+
+    if (!(file >> currentPlayer >> gameOver >> winner))
+    {
+        return false;
+    }
+
+    if ((currentPlayer != "Red" && currentPlayer != "Black") ||
+        (winner != "Red" && winner != "Black" && winner != "None"))
+    {
+        return false;
+    }
     
+    for (int i = 0; i < 8; i++)
+    {
+        for (int j = 0; j < 8; j++)
+        {
+            Position p;
+            p.row = i + 1;
+            p.col = j + 1;
+
+            string piece;
+            if (!(file >> piece))
+            {
+                return false;
+            }
+
+            if (piece == "E")
+            {
+                board.removePiece(p);
+            }
+            else if (piece == "R")
+            {
+                board.removePiece(p);
+                board.setPiece(p, "Red", false);
+            }
+            else if (piece == "B")
+            {
+                board.removePiece(p);
+                board.setPiece(p, "Black", false);
+            }
+            else if (piece == "RK")
+            {
+                board.removePiece(p);
+                board.setPiece(p, "Red", true);
+            }
+            else if (piece == "BK")
+            {
+                board.removePiece(p);
+                board.setPiece(p, "Black", true);
+            }
+            else
+            {
+                return false;
+            }
+        }
+    }
+
+    legalMoves = moveGenerator.generateLegalMoves(board, currentPlayer);
+    multiJumpInProgress = false;
+    undoStack.clear();
+    redoStack.clear();
+
+    return true;
 }
 
 Board &Game::getBoard()
