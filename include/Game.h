@@ -24,7 +24,8 @@ public:
     void newGame();
 
     bool checkGameOver();
-    
+    bool loadGame();
+
     Board &getBoard();
     string getWinner();
     string getCurrentPlayer();

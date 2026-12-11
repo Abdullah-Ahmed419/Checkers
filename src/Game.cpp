@@ -1,4 +1,5 @@
 #include "../include/Game.h"
+#include <fstream>
 
 Game::Game()
 {
@@ -33,6 +34,17 @@ bool Game::checkGameOver()
         winner = "None";
     }
     return gameOver;
+}
+
+bool Game::loadGame()
+{
+    ifstream file("../Files/game.txt");
+
+    if (!file.is_open())
+    {
+        return false;
+    }
+    
 }
 
 Board &Game::getBoard()
