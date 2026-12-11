@@ -27,9 +27,7 @@ public:
 
     T pop()
     {
-        if (isEmpty())
-            return T();
-
+        
         Node<T> *temp = topNode;
         T value = temp->data;
 
@@ -43,9 +41,7 @@ public:
 
     T top()
     {
-        if (isEmpty())
-            return T();
-
+       
         return topNode->data;
     }
 

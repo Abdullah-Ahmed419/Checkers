@@ -30,6 +30,6 @@ public:
     string getCurrentPlayer();
     LinkedList<Move> &getLegalMoves();
     bool isGameOver();
-
+    bool undo();
     ~Game();
 };
