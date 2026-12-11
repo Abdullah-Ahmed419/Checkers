@@ -148,21 +148,22 @@ bool Game::saveGame()
 
     return true;
 }
-void Game::saveSnapShot(){
-    pendingSnap.board=board;
-    pendingSnap.gameOver=gameOver;
-    pendingSnap.savedPlayer=currentPlayer;
+void Game::saveSnapShot()
+{
+    pendingSnap.board = board;
+    pendingSnap.gameOver = gameOver;
+    pendingSnap.savedPlayer = currentPlayer;
     pendingSnap.winner = winner;
 }
-void Game::finishTurn(){
-    undoStack.push(pendingSnap);        // b save el board abl ma el player yl3b 3alashan lama a3ml undo arga3 l elprevious turn
-    if(currentPlayer=="Red")
-        currentPlayer=="black";
-    else 
+void Game::finishTurn()
+{
+    undoStack.push(pendingSnap); // b save el board abl ma el player yl3b 3alashan lama a3ml undo arga3 l elprevious turn
+    if (currentPlayer == "Red")
+        currentPlayer == "black";
+    else
         currentPlayer = "Red";
-    
 
-    legalMoves=moveGenerator.generateLegalMoves(board , currentPlayer);
+    legalMoves = moveGenerator.generateLegalMoves(board, currentPlayer);
     checkGameOver();
 }
 Board &Game::getBoard()
