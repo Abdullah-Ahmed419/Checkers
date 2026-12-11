@@ -35,5 +35,6 @@ public:
      void finishTurn();
     void saveSnapShot();
 
+    bool undo();
     ~Game();
 };

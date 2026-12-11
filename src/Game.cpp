@@ -190,6 +190,23 @@ bool Game::isGameOver()
     return gameOver;
 }
 
+bool Game::undo()
+{
+    if (multiJumpInProgress || undoStack.isEmpty())
+        return false;
+
+    GameSnapshot previous = undoStack.pop();
+
+    board = previous.board;
+    currentPlayer = previous.savedPlayer;
+    gameOver = previous.gameOver;
+    winner = previous.winner;
+
+    legalMoves = moveGenerator.generateLegalMoves(board, currentPlayer);
+
+    return true;
+}
+
 Game::~Game()
 {
 }
