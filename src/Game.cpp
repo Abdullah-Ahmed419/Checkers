@@ -19,7 +19,16 @@ void Game::newGame()
 
 bool Game::checkGameOver()
 {
-    return false;
+    if(legalMoves.isEmpty())
+    {gameOver = true;
+    if(currentPlayer == "Red") winner = "Black";
+    else winner = "Red";
+    }
+    else{
+        gameOver = false;
+        winner = "None";
+    }
+    return gameOver;
 }
 
 Board &Game::getBoard()
