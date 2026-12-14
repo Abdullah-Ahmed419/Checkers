@@ -158,8 +158,11 @@ void Game::saveSnapShot()
 void Game::finishTurn()
 {
     undoStack.push(pendingSnap); // b save el board abl ma el player yl3b 3alashan lama a3ml undo arga3 l elprevious turn
+    
+    multiJumpInProgress = false;
+    
     if (currentPlayer == "Red")
-        currentPlayer == "black";
+        currentPlayer = "Black";
     else
         currentPlayer = "Red";
 
