@@ -109,6 +109,33 @@ bool Game::loadGame()
     return true;
 }
 
+void Game::saveSnapshotinFile(ofstream& outFile, GameSnapshot& snp) // sending outfile too because it was declared in the other function
+{
+    outFile << snp.savedPlayer << endl << snp.gameOver << ' ' << snp.winner << endl;
+
+    for (int i = 1; i <= 8; i++)
+    {
+        for (int j = 1; j <= 8; j++)
+        {
+            Position p{i, j};
+            Piece piece = snp.board.getPiece(p);
+
+            if (piece.getColor() == "Red" && piece.isKingPiece() == false)
+                outFile << "R ";
+            else if (piece.getColor() == "Black" && piece.isKingPiece() == false)
+                outFile << "B ";
+            else if (piece.getColor() == "Red" && piece.isKingPiece() == true)
+                outFile << "RK ";
+            else if (piece.getColor() == "Black" && piece.isKingPiece() == true)
+                outFile << "BK ";
+            else outFile << "E ";
+        }
+        outFile << endl;
+    }
+
+}
+
+
 bool Game::saveGame()
 {
     if (multiJumpInProgress)
@@ -122,32 +149,63 @@ bool Game::saveGame()
         return false;
     }
 
-    outFile << currentPlayer << endl
-            << gameOver << ' ' << winner << endl;
+    // saving last snapshot played
 
-    for (int i = 1; i <= 8; i++)
+    GameSnapshot s{board,currentPlayer,gameOver,winner};
+
+    saveSnapshotinFile(outFile, s);
+
+    // saving undo stack
+
+    outFile << endl;
+
+    Stack<GameSnapshot> undoStack2;
+    Stack<GameSnapshot> redoStack2;
+    
+    while(!undoStack.isEmpty())
     {
-        for (int j = 1; j <= 8; j++)
-        {
-            Position p{i, j};
-            Piece piece = board.getPiece(p);
-
-            if (piece.getColor() == "Empty")
-                outFile << "E ";
-            else if (piece.getColor() == "Red" && piece.isKingPiece() == false)
-                outFile << "R ";
-            else if (piece.getColor() == "Black" && piece.isKingPiece() == false)
-                outFile << "B ";
-            else if (piece.getColor() == "Red" && piece.isKingPiece() == true)
-                outFile << "RK ";
-            else if (piece.getColor() == "Black" && piece.isKingPiece() == true)
-                outFile << "BK ";
-        }
-        outFile << endl;
+        undoStack2.push(undoStack.pop());
     }
+
+    outFile << "UNDO " << undoStack2.getSize() << endl << endl;
+
+    int n = undoStack2.getSize();
+
+    for(int t = 0; t < n; t++)
+    {
+        GameSnapshot snp = undoStack2.top();
+        undoStack.push(undoStack2.pop()); // putting it back into main undo stack
+
+        saveSnapshotinFile(outFile, snp);
+
+    }
+
+
+    // doing same with redo stack
+
+    outFile << endl;
+    while(!redoStack.isEmpty())
+    {
+        redoStack2.push(redoStack.pop());
+    }
+
+    outFile << "REDO " << redoStack2.getSize() << endl << endl;
+
+    n = redoStack2.getSize();
+
+    for(int t = 0; t < n; t++)
+    {
+        GameSnapshot snp = redoStack2.top();
+        redoStack.push(redoStack2.pop());
+
+        saveSnapshotinFile(outFile, snp);
+
+    }
+
 
     return true;
 }
+
 void Game::saveSnapShot()
 {
     pendingSnap.board = board;
