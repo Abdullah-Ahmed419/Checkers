@@ -19,6 +19,8 @@ private:
     bool multiJumpInProgress;
     bool gameOver;
 
+    void saveSnapshotinFile(ofstream& outFile, GameSnapshot& snp);
+
 public:
     Game();
     void newGame();
