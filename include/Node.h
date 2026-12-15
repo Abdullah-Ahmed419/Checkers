@@ -7,19 +7,18 @@ public:
     T data;
     Node<T> *next;
     Node();
-    Node(T v);
+    Node(T val);
 };
 
 template <class T>
 Node<T>::Node()
 {
-    data = 0;
-    next = NULL;
+    next = nullptr;
 }
 
 template <class T>
-Node<T>::Node(T v)
+Node<T>::Node(T val)
 {
-    data = v;
-    next = NULL;
+    data = val;
+    next = nullptr;
 }

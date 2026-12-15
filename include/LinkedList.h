@@ -176,7 +176,7 @@ void LinkedList<T>::mergeAndClear(LinkedList<T> &other)
     if (this == &other)
     return; // incase someone accidentally does list.merge(list)
     Node<T> *temp = other.head;
-    while (temp != NULL)
+    while (temp != nullptr)
     {
         addToTail(temp->data);
         temp = temp->next;
