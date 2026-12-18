@@ -25,6 +25,8 @@ private:
     sf::Clock timerClock;
     float redTime = 600.0f;   // 10:00
     float blackTime = 600.0f; // 10:00
+    bool timeOut = false;
+    string timeWinner = "None";
 
     // Helper methods
     int countPieces(const string &color);

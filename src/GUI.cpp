@@ -60,18 +60,25 @@ void GUI::drawTurnBanner()
 
     string statusText;
     sf::Color dotColor;
-
-    if (game.isGameOver())
-    {
-        statusText = game.getWinner() + " Wins!";
-        dotColor = (game.getWinner() == "Red") ? sf::Color(200, 45, 45) : sf::Color(235, 205, 145);
-    }
-    else
-    {
-        string player = game.getCurrentPlayer();
-        statusText = player + "'s Turn";
-        dotColor = (player == "Red") ? sf::Color(200, 45, 45) : sf::Color(235, 205, 145);
-    }
+        if (game.isGameOver())
+        {
+            string w = (game.getWinner() == "Black") ? "White" : "Red";
+            statusText = w + " Wins!";
+            dotColor = (game.getWinner() == "Red") ? sf::Color(200, 45, 45) : sf::Color(235, 205, 145);
+        }
+        else if (timeOut)
+        {
+            string w = (timeWinner == "Black") ? "White" : "Red";
+            statusText = w + " Wins!";
+            dotColor = (timeWinner == "Red") ? sf::Color(200, 45, 45) : sf::Color(235, 205, 145);
+        }
+        else
+        {
+            string player = game.getCurrentPlayer();
+            string displayName = (player == "Black") ? "White" : "Red";
+            statusText = displayName + "'s Turn";
+            dotColor = (player == "Red") ? sf::Color(200, 45, 45) : sf::Color(235, 205, 145);
+        }
 
     sf::CircleShape dot(12);
     dot.setPosition(BOARD_X + 140, 44);
@@ -293,7 +300,7 @@ void GUI::drawPlayerPanels()
     p2.setOutlineColor(current == "Black" ? sf::Color(235, 200, 130) : sf::Color(190, 150, 100));
     window.draw(p2);
 
-    sf::Text p2Title("Player 2 (Black)", font, 20);
+    sf::Text p2Title("Player 2 (White)", font, 20);
     p2Title.setFillColor(sf::Color(240, 217, 181));
     p2Title.setPosition(860, 358);
     window.draw(p2Title);
@@ -362,6 +369,8 @@ void GUI::handleButtonClick(int index)
         isSelected = false;
         redTime = 600.0f;
         blackTime = 600.0f;
+        timeOut = false;
+        timeWinner = "None";
         break;
     case 1: // Undo
         game.undo();
@@ -377,6 +386,8 @@ void GUI::handleButtonClick(int index)
     case 4: // Load Game
         game.loadGame();
         isSelected = false;
+        timeOut = false;
+        timeWinner = "None";
         break;
     case 5: // Rules
         showRules = !showRules;
@@ -407,7 +418,9 @@ void GUI::handleMouseClick(sf::Vector2i mousePos)
             return;
         }
     }
-
+        //prevent any player to move any pieces after the timeis out or the game ended
+    if (game.isGameOver() || timeOut)
+         return;
     // Check if click is inside the 8x8 board
     if (mousePos.x < BOARD_X || mousePos.x >= BOARD_X + 8 * TILE_SIZE ||
         mousePos.y < BOARD_Y || mousePos.y >= BOARD_Y + 8 * TILE_SIZE)
@@ -454,15 +467,28 @@ void GUI::run()
 
     while (window.isOpen())
     {
-        float dt = timerClock.restart().asSeconds();
-        if (!game.isGameOver())
+    float dt = timerClock.restart().asSeconds();
+        if (!game.isGameOver() && !timeOut)
         {
-            if (game.getCurrentPlayer() == "Red")
+            if (game.getCurrentPlayer() == "Red"){
                 redTime -= dt;
-            else
+                    if (redTime <= 0){ 
+                        redTime = 0;
+                        timeOut = true;
+                        timeWinner = "Black";
+                        isSelected = false;
+                    }
+            }
+            else{
                 blackTime -= dt;
+                    if (blackTime <= 0){
+                        blackTime = 0;
+                        timeOut = true;
+                        timeWinner = "Red";
+                        isSelected = false;
+                    }
+            }
         }
-
         sf::Event event;
         while (window.pollEvent(event))
         {

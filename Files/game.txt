@@ -1,0 +1,56 @@
+Red
+0 None
+E B E B E B E B 
+B E B E B E B E 
+E B E B E E E E 
+E E E E B E E E 
+E E E E E B E E 
+R E R E E E R E 
+E R E R E R E R 
+R E R E R E R E 
+
+UNDO 4
+
+Red
+0 None
+E B E B E B E B 
+B E B E B E B E 
+E B E B E B E B 
+E E E E E E E E 
+E E E E E E E E 
+R E R E R E R E 
+E R E R E R E R 
+R E R E R E R E 
+Black
+0 None
+E B E B E B E B 
+B E B E B E B E 
+E B E B E B E B 
+E E E E E E E E 
+E E E E E R E E 
+R E R E E E R E 
+E R E R E R E R 
+R E R E R E R E 
+Red
+0 None
+E B E B E B E B 
+B E B E B E B E 
+E B E B E E E B 
+E E E E B E E E 
+E E E E E R E E 
+R E R E E E R E 
+E R E R E R E R 
+R E R E R E R E 
+Black
+0 None
+E B E B E B E B 
+B E B E B E B E 
+E B E B E E E B 
+E E E E B E R E 
+E E E E E E E E 
+R E R E E E R E 
+E R E R E R E R 
+R E R E R E R E 
+
+REDO 0
+
