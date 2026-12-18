@@ -1,4 +1,5 @@
 #pragma once
+#include <fstream>
 #include "Board.h"
 #include "MoveGenerator.h"
 #include "Stack.h"
@@ -19,7 +20,8 @@ private:
     bool multiJumpInProgress;
     bool gameOver;
 
-    void saveSnapshotinFile(ofstream& outFile, GameSnapshot& snp);
+    void saveSnapshotinFile(ofstream &outFile, GameSnapshot &snp);
+    bool loadSnapshotFromFile(ifstream &file, GameSnapshot &snp);
 
 public:
     Game();
@@ -34,7 +36,7 @@ public:
     string getCurrentPlayer();
     LinkedList<Move> &getLegalMoves();
     bool isGameOver();
-     void finishTurn();
+    void finishTurn();
     void saveSnapShot();
 
     bool undo();

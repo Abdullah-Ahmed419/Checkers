@@ -1,5 +1,4 @@
 #include "../include/Game.h"
-#include <fstream>
 
 Game::Game()
 {
@@ -36,33 +35,24 @@ bool Game::checkGameOver()
     return gameOver;
 }
 
-bool Game::loadGame()
+bool Game::loadSnapshotFromFile(ifstream &file, GameSnapshot &snp)
 {
-    ifstream file("../Files/game.txt");
-
-    if (!file.is_open())
+    if (!(file >> snp.savedPlayer >> snp.gameOver >> snp.winner))
     {
         return false;
     }
 
-    if (!(file >> currentPlayer >> gameOver >> winner))
+    if ((snp.savedPlayer != "Red" && snp.savedPlayer != "Black") ||
+        (snp.winner != "Red" && snp.winner != "Black" && snp.winner != "None"))
     {
         return false;
     }
 
-    if ((currentPlayer != "Red" && currentPlayer != "Black") ||
-        (winner != "Red" && winner != "Black" && winner != "None"))
+    for (int i = 1; i <= 8; i++)
     {
-        return false;
-    }
-
-    for (int i = 0; i < 8; i++)
-    {
-        for (int j = 0; j < 8; j++)
+        for (int j = 1; j <= 8; j++)
         {
-            Position p;
-            p.row = i + 1;
-            p.col = j + 1;
+            Position p{i, j};
 
             string piece;
             if (!(file >> piece))
@@ -70,29 +60,27 @@ bool Game::loadGame()
                 return false;
             }
 
+            snp.board.removePiece(p);
+
             if (piece == "E")
             {
-                board.removePiece(p);
+                continue;
             }
             else if (piece == "R")
             {
-                board.removePiece(p);
-                board.setPiece(p, "Red", false);
+                snp.board.setPiece(p, "Red", false);
             }
             else if (piece == "B")
             {
-                board.removePiece(p);
-                board.setPiece(p, "Black", false);
+                snp.board.setPiece(p, "Black", false);
             }
             else if (piece == "RK")
             {
-                board.removePiece(p);
-                board.setPiece(p, "Red", true);
+                snp.board.setPiece(p, "Red", true);
             }
             else if (piece == "BK")
             {
-                board.removePiece(p);
-                board.setPiece(p, "Black", true);
+                snp.board.setPiece(p, "Black", true);
             }
             else
             {
@@ -101,17 +89,86 @@ bool Game::loadGame()
         }
     }
 
-    legalMoves = moveGenerator.generateLegalMoves(board, currentPlayer);
-    multiJumpInProgress = false;
+    return true;
+}
+
+bool Game::loadGame()
+{
+    ifstream file("Files/game.txt");
+
+    if (!file.is_open())
+    {
+        return false;
+    }
+
+    // Loading current game state
+
+    GameSnapshot snp;
+
+    if (!loadSnapshotFromFile(file, snp))
+    {
+        return false;
+    }
+
+    board = snp.board;
+    currentPlayer = snp.savedPlayer;
+    gameOver = snp.gameOver;
+    winner = snp.winner;
+
     undoStack.clear();
     redoStack.clear();
+
+    string label;
+    int n;
+
+    // Loading undo stack
+
+    if (!(file >> label >> n) || label != "UNDO" || n < 0)
+    {
+        return false;
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        GameSnapshot s;
+
+        if (!loadSnapshotFromFile(file, s))
+        {
+            return false;
+        }
+
+        undoStack.push(s);
+    }
+
+    // Loading redo stack
+
+    if (!(file >> label >> n) || label != "REDO" || n < 0)
+    {
+        return false;
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        GameSnapshot s;
+
+        if (!loadSnapshotFromFile(file, s))
+        {
+            return false;
+        }
+
+        redoStack.push(s);
+    }
+
+    legalMoves = moveGenerator.generateLegalMoves(board, currentPlayer);
+    multiJumpInProgress = false;
 
     return true;
 }
 
-void Game::saveSnapshotinFile(ofstream& outFile, GameSnapshot& snp) // sending outfile too because it was declared in the other function
+void Game::saveSnapshotinFile(ofstream &outFile, GameSnapshot &snp) // sending outfile too because it was declared in the other function
 {
-    outFile << snp.savedPlayer << endl << snp.gameOver << ' ' << snp.winner << endl;
+    outFile << snp.savedPlayer << endl
+            << snp.gameOver << ' ' << snp.winner << endl;
 
     for (int i = 1; i <= 8; i++)
     {
@@ -128,13 +185,12 @@ void Game::saveSnapshotinFile(ofstream& outFile, GameSnapshot& snp) // sending o
                 outFile << "RK ";
             else if (piece.getColor() == "Black" && piece.isKingPiece() == true)
                 outFile << "BK ";
-            else outFile << "E ";
+            else
+                outFile << "E ";
         }
         outFile << endl;
     }
-
 }
-
 
 bool Game::saveGame()
 {
@@ -143,7 +199,7 @@ bool Game::saveGame()
         return false;
     }
 
-    ofstream outFile("../Files/game.txt");
+    ofstream outFile("Files/game.txt");
     if (!outFile)
     {
         return false;
@@ -151,7 +207,7 @@ bool Game::saveGame()
 
     // saving last snapshot played
 
-    GameSnapshot s{board,currentPlayer,gameOver,winner};
+    GameSnapshot s{board, currentPlayer, gameOver, winner};
 
     saveSnapshotinFile(outFile, s);
 
@@ -161,47 +217,45 @@ bool Game::saveGame()
 
     Stack<GameSnapshot> undoStack2;
     Stack<GameSnapshot> redoStack2;
-    
-    while(!undoStack.isEmpty())
+
+    while (!undoStack.isEmpty())
     {
         undoStack2.push(undoStack.pop());
     }
 
-    outFile << "UNDO " << undoStack2.getSize() << endl << endl;
+    outFile << "UNDO " << undoStack2.getSize() << endl
+            << endl;
 
     int n = undoStack2.getSize();
 
-    for(int t = 0; t < n; t++)
+    for (int t = 0; t < n; t++)
     {
         GameSnapshot snp = undoStack2.top();
         undoStack.push(undoStack2.pop()); // putting it back into main undo stack
 
         saveSnapshotinFile(outFile, snp);
-
     }
-
 
     // doing same with redo stack
 
     outFile << endl;
-    while(!redoStack.isEmpty())
+    while (!redoStack.isEmpty())
     {
         redoStack2.push(redoStack.pop());
     }
 
-    outFile << "REDO " << redoStack2.getSize() << endl << endl;
+    outFile << "REDO " << redoStack2.getSize() << endl
+            << endl;
 
     n = redoStack2.getSize();
 
-    for(int t = 0; t < n; t++)
+    for (int t = 0; t < n; t++)
     {
         GameSnapshot snp = redoStack2.top();
         redoStack.push(redoStack2.pop());
 
         saveSnapshotinFile(outFile, snp);
-
     }
-
 
     return true;
 }
@@ -216,9 +270,9 @@ void Game::saveSnapShot()
 void Game::finishTurn()
 {
     undoStack.push(pendingSnap); // b save el board abl ma el player yl3b 3alashan lama a3ml undo arga3 l elprevious turn
-    
+
     multiJumpInProgress = false;
-    
+
     if (currentPlayer == "Red")
         currentPlayer = "Black";
     else

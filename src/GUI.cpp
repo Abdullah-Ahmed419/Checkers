@@ -2,16 +2,16 @@
 #include <iomanip>
 #include <sstream>
 
-GUI::GUI(Game& gameRef)
+GUI::GUI(Game &gameRef)
     : window(sf::VideoMode(1100, 650), "Checkers"), game(gameRef)
 {
     font.loadFromFile("C:/Windows/Fonts/arial.ttf");
 }
 
-int GUI::countPieces(const string& color)
+int GUI::countPieces(const string &color)
 {
     int count = 0;
-    Board& board = game.getBoard();
+    Board &board = game.getBoard();
     for (int r = 1; r <= 8; r++)
     {
         for (int c = 1; c <= 8; c++)
@@ -26,7 +26,8 @@ int GUI::countPieces(const string& color)
 string GUI::formatTime(float seconds)
 {
     int total = (int)seconds;
-    if (total < 0) total = 0;
+    if (total < 0)
+        total = 0;
     int mins = total / 60;
     int secs = total % 60;
 
@@ -106,7 +107,7 @@ void GUI::drawBoard()
             if ((row + col) % 2 == 0)
                 square.setFillColor(sf::Color(232, 204, 156)); // Cream
             else
-                square.setFillColor(sf::Color(78, 36, 36));    // Dark burgundy/brown
+                square.setFillColor(sf::Color(78, 36, 36)); // Dark burgundy/brown
 
             window.draw(square);
         }
@@ -138,12 +139,11 @@ void GUI::drawSelectionAndMoves()
     highlight.setFillColor(sf::Color(255, 215, 0, 95));
     highlight.setPosition(
         (float)(BOARD_X + (selectedPosition.col - 1) * TILE_SIZE),
-        (float)(BOARD_Y + (selectedPosition.row - 1) * TILE_SIZE)
-    );
+        (float)(BOARD_Y + (selectedPosition.row - 1) * TILE_SIZE));
     window.draw(highlight);
 
     // Highlight valid destination squares from Game::getLegalMoves()
-    LinkedList<Move>& moves = game.getLegalMoves();
+    LinkedList<Move> &moves = game.getLegalMoves();
     sf::CircleShape dot(8);
     dot.setOrigin(8, 8);
     dot.setFillColor(sf::Color(110, 235, 120, 180));
@@ -157,8 +157,7 @@ void GUI::drawSelectionAndMoves()
             Position to = m.getTo();
             dot.setPosition(
                 (float)(BOARD_X + (to.col - 1) * TILE_SIZE + TILE_SIZE / 2),
-                (float)(BOARD_Y + (to.row - 1) * TILE_SIZE + TILE_SIZE / 2)
-            );
+                (float)(BOARD_Y + (to.row - 1) * TILE_SIZE + TILE_SIZE / 2));
             window.draw(dot);
         }
     }
@@ -166,7 +165,7 @@ void GUI::drawSelectionAndMoves()
 
 void GUI::drawPieces()
 {
-    Board& board = game.getBoard();
+    Board &board = game.getBoard();
     sf::CircleShape piece(22);
     piece.setOrigin(22, 22);
     piece.setOutlineThickness(3);
@@ -224,8 +223,7 @@ void GUI::drawPieces()
 void GUI::drawButtons()
 {
     string labels[] = {
-        "New Game", "Undo", "Redo", "Save Game", "Load Game", "Rules", "Exit"
-    };
+        "New Game", "Undo", "Redo", "Save Game", "Load Game", "Rules", "Exit"};
 
     for (int i = 0; i < 7; i++)
     {
@@ -349,8 +347,7 @@ void GUI::drawRulesPopup()
         "- Reach the opposite end to become a King.\n"
         "- Kings move and capture diagonally both ways.\n\n"
         "Click anywhere to close.",
-        font, 17
-    );
+        font, 17);
     body.setFillColor(sf::Color::White);
     body.setPosition(350, 265);
     window.draw(body);

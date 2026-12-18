@@ -9,7 +9,7 @@ class GUI
 private:
     sf::RenderWindow window;
     sf::Font font;
-    Game& game;
+    Game &game;
 
     // Layout constants matching the reference image (1100 x 650)
     const int TILE_SIZE = 60;
@@ -27,7 +27,7 @@ private:
     float blackTime = 600.0f; // 10:00
 
     // Helper methods
-    int countPieces(const string& color);
+    int countPieces(const string &color);
     string formatTime(float seconds);
 
     // Drawing methods
@@ -45,7 +45,7 @@ private:
     void handleButtonClick(int index);
 
 public:
-    GUI(Game& gameRef);
+    GUI(Game &gameRef);
     void run();
 };
 
