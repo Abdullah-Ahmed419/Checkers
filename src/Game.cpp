@@ -325,11 +325,9 @@ bool Game::undo()
 
 bool Game::playMove(Position from, Position to)
 {
-    // 1) Game over? Nobody can move.
     if (gameOver)
         return false;
 
-    // 2) Is this move on the list of allowed moves? If not, refuse it.
     Move move;
     bool found = false;
     for (int i = 0; i < legalMoves.getSize(); i++)
@@ -346,19 +344,16 @@ bool Game::playMove(Position from, Position to)
     if (!found)
         return false;
 
-    // 3) Save the game for Undo (only at the start of a turn).
     if (!multiJumpInProgress)
     {
         saveSnapShot();
         redoStack.clear();
     }
 
-    // 4) Move the piece. If it jumped, remove the enemy piece.
     board.movePiece(from, to);
     if (move.isCaptureMove())
         board.removePiece(move.getCapturedPosition());
 
-    // 5) Reached the last row? Make it a King (Red: row 1, Black: row 8).
     Piece piece = board.getPiece(to);
     bool becameKing = false;
     if (!piece.isKingPiece() &&
@@ -369,7 +364,6 @@ bool Game::playMove(Position from, Position to)
         becameKing = true;
     }
 
-    // 6) Ate a piece and can eat again? The same piece must continue.
     if (move.isCaptureMove() && !becameKing)
     {
         LinkedList<Move> more = moveGenerator.getCaptures(board, to);
@@ -378,11 +372,10 @@ bool Game::playMove(Position from, Position to)
             multiJumpInProgress = true;
             forcedPiece = to;
             legalMoves = more;
-            return true; // same player plays again
+            return true;
         }
     }
 
-    // 7) Otherwise the turn is over.
     multiJumpInProgress = false;
     finishTurn();
     return true;
