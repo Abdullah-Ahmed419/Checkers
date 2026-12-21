@@ -40,6 +40,7 @@ public:
     void saveSnapShot();
 
     bool undo();
+    bool redo();
     bool playMove(Position from, Position to);
     ~Game();
 };
