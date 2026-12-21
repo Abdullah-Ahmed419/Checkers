@@ -311,12 +311,33 @@ bool Game::undo()
     if (multiJumpInProgress || undoStack.isEmpty())
         return false;
 
+    redoStack.push({board, currentPlayer, gameOver, winner});
+
     GameSnapshot previous = undoStack.pop();
 
     board = previous.board;
     currentPlayer = previous.savedPlayer;
     gameOver = previous.gameOver;
     winner = previous.winner;
+
+    legalMoves = moveGenerator.generateLegalMoves(board, currentPlayer);
+
+    return true;
+}
+
+bool Game::redo()
+{
+    if (multiJumpInProgress || redoStack.isEmpty())
+        return false;
+
+    undoStack.push({board, currentPlayer, gameOver, winner});
+
+    GameSnapshot next = redoStack.pop();
+
+    board = next.board;
+    currentPlayer = next.savedPlayer;
+    gameOver = next.gameOver;
+    winner = next.winner;
 
     legalMoves = moveGenerator.generateLegalMoves(board, currentPlayer);
 
