@@ -372,22 +372,46 @@ void GUI::handleButtonClick(int index)
         timeOut = false;
         timeWinner = "None";
         break;
-    case 1: // Undo
-        game.undo();
-        isSelected = false;
+    
+        case 1: // Undo
+        if (!timeOut)
+        {
+            game.undo();
+            isSelected = false;
+        }
         break;
-    case 2: // Redo (add game.redo() when ready)
-        // game.redo();
-        isSelected = false;
+    case 2: // Redo
+        if (!timeOut)
+        {
+            game.redo();
+            isSelected = false;
+        }
         break;
-    case 3: // Save Game
-        game.saveGame();
+        case 3: // Save Game
+        if (!timeOut)
+        {
+            if (game.saveGame())
+            {
+                ofstream tFile("Files/timer.txt");
+                if (tFile)
+                    tFile << redTime << " " << blackTime;
+            }
+        }
         break;
+
     case 4: // Load Game
-        game.loadGame();
-        isSelected = false;
-        timeOut = false;
-        timeWinner = "None";
+        if (game.loadGame())
+        {
+            isSelected = false;
+            ifstream tFile("Files/timer.txt");
+            if (!(tFile >> redTime >> blackTime))
+            {
+                redTime = 600.0f;
+                blackTime = 600.0f;
+            }
+            timeOut = false;
+            timeWinner = "None";
+        }
         break;
     case 5: // Rules
         showRules = !showRules;
@@ -468,25 +492,29 @@ void GUI::run()
     while (window.isOpen())
     {
     float dt = timerClock.restart().asSeconds();
-        if (!game.isGameOver() && !timeOut)
+        if (!game.isGameOver() && !timeOut && !showRules)
         {
-            if (game.getCurrentPlayer() == "Red"){
+            if (game.getCurrentPlayer() == "Red")
+            {
                 redTime -= dt;
-                    if (redTime <= 0){ 
-                        redTime = 0;
-                        timeOut = true;
-                        timeWinner = "Black";
-                        isSelected = false;
-                    }
+                if (redTime <= 0)
+                {
+                    redTime = 0;
+                    timeOut = true;
+                    timeWinner = "Black";
+                    isSelected = false;
+                }
             }
-            else{
+            else
+            {
                 blackTime -= dt;
-                    if (blackTime <= 0){
-                        blackTime = 0;
-                        timeOut = true;
-                        timeWinner = "Red";
-                        isSelected = false;
-                    }
+                if (blackTime <= 0)
+                {
+                    blackTime = 0;
+                    timeOut = true;
+                    timeWinner = "Red";
+                    isSelected = false;
+                }
             }
         }
         sf::Event event;
